@@ -98,7 +98,10 @@ let wantsMusic=false;
 let attempt=0;
 function radioLabels(){
   const item=stations[station];
-  $('#broadcast').textContent=item.frequency+' AM · '+msg(station);
+  const broadcast=$('#broadcast');
+  const channel=key=>stations[key].frequency+' AM · '+msg(key);
+  broadcast.textContent=channel(station);
+  broadcast.dataset.alternate=channel(station==='jazz'?'blues':'jazz');
   $('.track').textContent=item.track;
   const text=msg(wantsMusic?'pause':'play');
   label('.listen',text);
@@ -530,8 +533,9 @@ function controls(){
   root.classList.toggle('paused',paused);
   if(paused)rumble.pause();
   scheduleNav();
-  label('#motion',msg(paused?'resume':'freeze'));
-  label('#theme',msg(light?'dark':'light'));
+  label('#display',msg('display'));
+  $('#motion span').textContent=msg(paused?'resume':'freeze');
+  $('#theme span').textContent=msg(light?'dark':'light');
 }
 const jacket=$('#sleeve');
 const filters=$('.filters'),shelf=$('.shelf');
@@ -647,6 +651,28 @@ function translate(){
   });
   controls();
 }
+const displayButton=$('#display'),displayOptions=$('#display-options');
+const appearance=$('.appearance');
+function showDisplay(open){
+  displayOptions.hidden=!open;
+  displayButton.setAttribute('aria-expanded',String(open));
+}
+displayButton.onclick=event=>{
+  const opening=displayOptions.hidden;
+  showDisplay(opening);
+  if(opening&&event.detail===0)$('#theme').focus({preventScroll:true});
+};
+appearance.addEventListener('keydown',event=>{
+  if(event.key!=='Escape'||displayOptions.hidden)return;
+  showDisplay(false);
+  displayButton.focus({preventScroll:true});
+});
+appearance.addEventListener('focusout',event=>{
+  if(event.relatedTarget&&!appearance.contains(event.relatedTarget))showDisplay(false);
+});
+document.addEventListener('click',event=>{
+  if(!displayOptions.hidden&&!appearance.contains(event.target))showDisplay(false);
+});
 $('#theme').onclick=()=>{light=!light;save('theme',light?'light':'dark');controls()};
 $('#motion').onclick=()=>{paused=!paused;controls()};
 reduce.addEventListener('change',()=>{paused=reduce.matches;controls()});
@@ -721,7 +747,7 @@ function dockLinks(edge,visible){
   // Finish as the last button's centre reaches the centre of the bar.
   const lastHeight=stacked?pairs[1].link.getBoundingClientRect().height:area.height;
   const end=edge/2-area.height+lastHeight/2;
-  const skip=reduce.matches||paused;
+  const skip=reduce.matches;
   const target=!visible?0:skip?Number(area.bottom<=edge+1):unit((start-area.top)/(start-end));
   // Track fine touch scrolling directly. Limit the distance per frame for
   // wheel steps that would otherwise skip the entire handoff in one jump.
@@ -795,31 +821,22 @@ function dockLinks(edge,visible){
     }
   }
 }
-// Leave a space for the capsule in the hero so the scene button stays
-// still. The player follows the viewport down to the foot of the café.
+// CSS anchors the capsule and its tuner to the same right edge at all
+// times. Only the vertical position follows the scroll, down to the café.
 const radioHome=$('.radio-home'),sceneTools=$('.scene-tools');
-const centeredRadio=matchMedia('(max-width:1100px)');
 function followRadio(edge,cafeBottom,overGame){
   const home=radioHome.getBoundingClientRect();
-  const top=Math.min(innerHeight-20,cafeBottom-12)-home.height;
-  const travel=overGame?Math.max(0,Math.min(scrollY*1.35,top-home.top)):0;
-  if(!travel||cafeBottom<=edge){
+  const limit=Math.min(innerHeight-20,cafeBottom-12)-home.height;
+  if(!overGame||scrollY<=0||home.top>=limit||cafeBottom<=edge){
     radioHome.classList.remove('floating','opens-below');
     if(!receiver.hidden&&(!overGame||cafeBottom<=edge))openTuner(false);
     return;
   }
-  const row=sceneTools.getBoundingClientRect();
-  const end=centeredRadio.matches?(root.clientWidth-home.width)/2:
-    direction()>0?row.right-home.width:row.left;
-  const left=blend(home.left,end,reduce.matches||paused?0:smooth((travel-18)/104));
-  const y=home.top+travel;
+  const y=Math.min(home.top+scrollY,limit);
   const above=y-edge-24,below=innerHeight-y-home.height-24;
   const reverse=above<320&&below>above;
-  const style=radioHome.style;
-  style.setProperty('--radio-x',left+'px');
-  style.setProperty('--radio-y',y+'px');
-  style.setProperty('--tuner-center',(root.clientWidth/2-left)+'px');
-  style.setProperty('--tuner-room',Math.max(0,reverse?below:above)+'px');
+  radioHome.style.setProperty('--radio-y',y+'px');
+  radioHome.style.setProperty('--tuner-room',Math.max(0,reverse?below:above)+'px');
   radioHome.classList.toggle('opens-below',reverse);
   radioHome.classList.add('floating');
 }
