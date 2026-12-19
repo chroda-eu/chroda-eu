@@ -505,9 +505,11 @@ for(const {button,level,knob} of channels){
   document.addEventListener('pointerdown',event=>{if(!mixer.contains(event.target))dismiss()});
 }
 function openTuner(open){
+  if(!open&&receiver.hidden)return;
   receiver.hidden=!open;
   tune.setAttribute('aria-expanded',String(open));
-  if(open&&!radioHome.classList.contains('floating')){
+  if(mobileRadio.matches)scheduleNav();
+  else if(open&&!radioHome.classList.contains('floating')){
     // Leave the close button visible when the player was opened mid-scroll.
     const edge=receiver.getBoundingClientRect().top;
     const top=header.getBoundingClientRect().bottom+12;
@@ -821,18 +823,47 @@ function dockLinks(edge,visible){
     }
   }
 }
-// CSS keeps the capsule and tuner centred on phones and right-aligned
-// on wider screens. Only the vertical position follows the scroll.
+const mobileRadio=matchMedia('(max-width:680px), (max-width:1100px) and (max-height:460px)');
 const radioHome=$('.radio-home'),sceneTools=$('.scene-tools');
+let radioDocked=null,radioSnap=null;
 function followRadio(edge,cafeBottom,overGame){
   const home=radioHome.getBoundingClientRect();
-  const limit=Math.min(innerHeight-20,cafeBottom-12)-home.height;
-  if(!overGame||scrollY<=0||home.top>=limit||cafeBottom<=edge){
+  const slot=cafeBottom-12-home.height;
+  const visible=overGame&&cafeBottom>edge;
+  const limit=Math.min(innerHeight-20-home.height,slot);
+  let y=Math.min(home.top+scrollY,limit);
+  let atHome=scrollY<=0||home.top>=limit;
+  if(visible&&mobileRadio.matches){
+    // Scroll with “Step inside” until the capsule reaches the top quarter
+    // and its entire space below the café fits. Release at the lower edge.
+    const ready=home.top<=innerHeight/4&&cafeBottom<=innerHeight;
+    const dock=scrollY>0&&(radioDocked?slot+home.height<=innerHeight:ready);
+    // On short screens the original spot can scroll behind the header.
+    // Start the slide at that edge without pinning over the café text.
+    const origin=Math.max(home.top,edge-home.height);
+    const now=performance.now();
+    if(reduce.matches||paused||document.hidden)radioSnap=null;
+    else if(radioDocked!==null&&dock!==radioDocked){
+      const from=radioHome.classList.contains('floating')?radio.getBoundingClientRect().top:origin;
+      radioSnap={from,start:now};
+    }
+    radioDocked=dock;
+    y=dock?slot:origin;
+    if(radioSnap){
+      // Track the destination during a swipe without restarting the slide.
+      const t=unit((now-radioSnap.start)/260);
+      y=blend(radioSnap.from,y,smooth(t));
+      if(t<1)scheduleNav();
+      else radioSnap=null;
+    }
+    if(!dock&&!radioSnap&&home.bottom<=edge&&!receiver.hidden)openTuner(false);
+    atHome=!dock&&!radioSnap&&receiver.hidden&&problem.hidden;
+  }else radioSnap=radioDocked=null;
+  if(!visible||atHome){
     radioHome.classList.remove('floating','opens-below');
-    if(!receiver.hidden&&(!overGame||cafeBottom<=edge))openTuner(false);
+    if(!receiver.hidden&&!visible)openTuner(false);
     return;
   }
-  const y=Math.min(home.top+scrollY,limit);
   const above=y-edge-24,below=innerHeight-y-home.height-24;
   const reverse=above<320&&below>above;
   radioHome.style.setProperty('--radio-y',y+'px');
