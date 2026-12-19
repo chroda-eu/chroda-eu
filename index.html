@@ -1,119 +1,315 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>chroda.eu - Indie Game Developer</title>
-  <meta name="description"
-    content="chroda is Christian Marcell de Oliveira, an indie game developer based in Portugal. Creator of the Rooftop Rascal, Orchard Odyssey, Mash Motion, and Duel Draw game series for PlayStation." />
-  <meta name="author" content="Christian Marcell de Oliveira" />
-
-  <link rel="canonical" href="https://chroda.eu/" />
-
-  <!-- Favicons -->
-  <link rel="icon" href="images/favicon.ico" type="image/x-icon" />
-  <link rel="apple-touch-icon" href="images/logo300x300.png" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://chroda.eu/" />
-  <meta property="og:title" content="chroda.eu - Indie Game Developer" />
-  <meta property="og:description"
-    content="chroda is Christian Marcell de Oliveira, an indie game developer based in Portugal. Creator of the Rooftop Rascal, Orchard Odyssey, Mash Motion, and Duel Draw game series for PlayStation." />
-  <meta property="og:image" content="https://chroda.eu/images/logo300x300.png" />
-  <meta property="og:locale" content="en_US" />
-
-  <!-- Twitter / X Card -->
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:site" content="@chroda" />
-  <meta name="twitter:title" content="chroda.eu - Indie Game Developer" />
-  <meta name="twitter:description"
-    content="chroda is Christian Marcell de Oliveira, an indie game developer based in Portugal. Creator of the Rooftop Rascal, Orchard Odyssey, Mash Motion, and Duel Draw game series for PlayStation." />
-  <meta name="twitter:image" content="https://chroda.eu/images/logo300x300.png" />
-  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dc143c">
+  <title>chroda.eu — Rainy Hours &amp; PlayStation games</title>
+  <meta name="description" content="I'm Christian, an indie developer in Portugal. Discover Rainy Hours, play the free browser prototype and explore my PlayStation games.">
+  <meta name="author" content="Christian Marcell de Oliveira">
+  <link rel="canonical" href="https://chroda.eu/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chroda.eu/">
+  <meta property="og:title" content="chroda.eu — Rainy Hours &amp; PlayStation games">
+  <meta property="og:description" content="I'm Christian, an indie developer in Portugal. Discover Rainy Hours, play the free browser prototype and explore my PlayStation games.">
+  <meta property="og:image" content="https://chroda.eu/images/logo300x300.png">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@chroda">
+  <meta name="twitter:title" content="chroda.eu — Rainy Hours &amp; PlayStation games">
+  <meta name="twitter:description" content="I'm Christian, an indie developer in Portugal. Discover Rainy Hours, play the free browser prototype and explore my PlayStation games.">
+  <meta name="twitter:image" content="https://chroda.eu/images/logo300x300.png">
+  <link rel="icon" href="images/favicon.ico">
+  <link rel="apple-touch-icon" href="images/logo300x300.png">
+  <link rel="preload" href="images/rainy-hours/skyline.png" as="image">
+  <link rel="preload" href="images/rainy-hours/sign.png" as="image">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/script.js"></script>
+  <script defer src="js/cast.js"></script>
+  <script defer src="js/waterfront.js"></script>
+  <script defer src="js/cafe.js"></script>
+  <script defer src="js/x.js"></script>
 </head>
-
-<body>
-  <div class="sidebar">
-    <h1>chroda.eu</h1>
-    <p class="subtitle">Christian Marcell de Oliveira trading as chroda</p>
-
-    <div class="contact-info">
-      <p>Based in Portugal</p>
-      <div class="social-icons">
-        <a href="https://linkedin.com/company/chroda-eu" target="_blank" rel="noopener" title="Contact at LinkedIn"
-          aria-label="Contact at LinkedIn">
-          <img src="images/svg/linkedin.svg" alt="LinkedIn" class="svg-white">
-        </a>
-        <a href="https://www.igdb.com/companies/chroda-dot-eu#games" target="_blank" rel="noopener" title="View on IGDB"
-          aria-label="View on IGDB">
-          <img src="images/svg/igdb.svg" alt="IGDB" class="svg-white">
-        </a>
-        <a href="https://x.com/chroda" target="_blank" rel="noopener" title="Follow on X" aria-label="Follow on X">
-          <img src="images/svg/x.svg" alt="X" class="svg-white">
-        </a>
-        <a href="https://bsky.app/profile/chroda-eu.bsky.social" target="_blank" rel="noopener"
-          title="Follow on Bluesky" aria-label="Follow on Bluesky">
-          <img src="images/svg/bluesky.svg" alt="Bluesky" class="svg-white">
-        </a>
+<body id="top">
+  <a href="#main" class="skip" data-text="skip">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" translate="no" dir="ltr" href="#top"><img src="images/svg/wordmark.svg" alt="chroda.eu" width="9780" height="1437"></a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#rainy" translate="no" class="active">Rainy Hours</a>
+        <a href="#inside" data-text="cafe">The café</a>
+        <a href="#games" data-text="games">Games</a>
+        <a href="#about" data-text="about">About</a>
+      </nav>
+      <div id="follow" class="actions" translate="no"></div>
+      <div class="tools">
+        <button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <div class="mixer">
+          <button class="dial" id="weather" type="button" aria-label="Play rain">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 15a4.5 4.5 0 0 1-.2-8.6A7 7 0 0 1 18 7.7a3.7 3.7 0 0 1 .8 7.3"/><path class="drops" d="m9 13-1.6 4m6-4-2.9 7.5m6.8-7.5-2.5 6"/></svg>
+            <span class="needle" aria-hidden="true"></span>
+          </button>
+          <div class="level-panel">
+            <label for="rain-knob" data-text="rainVolume">Rain volume</label>
+            <input id="rain-knob" type="range" min="0" max="100" value="10" dir="ltr">
+            <output for="rain-knob">10%</output>
+          </div>
+        </div>
+        <div class="mixer">
+          <button class="dial" id="sound" type="button" aria-label="Play café radio">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 17.5V6l12-3v11.5M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg>
+            <span class="needle" aria-hidden="true"></span>
+          </button>
+          <div class="level-panel">
+            <label for="music-knob" data-text="volume">Radio volume</label>
+            <input id="music-knob" type="range" min="0" max="100" value="10" dir="ltr">
+            <output for="music-knob">10%</output>
+          </div>
+        </div>
+        <button id="language" translate="no" aria-label="Language" title="Language" aria-haspopup="dialog" aria-controls="languages">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13.6 13.6 0 0 0 0 18 13.6 13.6 0 0 0 0-18Z"/></svg><span dir="ltr">EN</span>
+        </button>
+        <button id="theme" aria-label="Light mode" title="Light mode"><svg viewBox="0 0 24 24"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M20.5 14a9 9 0 0 1-10.6-10.6A9 9 0 1 0 20.5 14Z"/></svg></button>
       </div>
     </div>
-  </div>
-
-  <div class="content">
-    <h2>Games Published</h2>
-
-    <div class="grid-wrapper">
-      <div id="game-grid">
-        <section>
-          <h3>Rooftop Rascal</h3>
-          <ul>
-            <li><a href="https://store.playstation.com/concept/10019940">Rooftop Rascal: The Wild Cat</a></li>
-            <li><a href="https://store.playstation.com/concept/10018954">Rooftop Rascal: The Farmer Cat</a></li>
-            <li><a href="https://store.playstation.com/concept/10018707/">Rooftop Rascal: The Pirate Cat</a></li>
-            <li><a href="https://store.playstation.com/concept/10018302/">Rooftop Rascal: The Alien Cat</a></li>
-            <li><a href="https://store.playstation.com/concept/10013572/">Rooftop Rascal: The Claus Cat</a></li>
-            <li><a href="https://store.playstation.com/concept/10013217/">Rooftop Rascal: The Glitch Cat</a></li>
-            <li><a href="https://store.playstation.com/concept/10012846">Rooftop Rascal: The Spooky Cat</a></li>
-            <li><a href="https://store.playstation.com/concept/10012305/">Rooftop Rascal: The Drizzle Cat</a></li>
-            <li><a href="https://store.playstation.com/concept/10011776/">Rooftop Rascal: The Midnight Cat</a></li>
-          </ul>
-        </section>
-        <section>
-          <h3>Orchard Odyssey</h3>
-          <ul>
-            <li><a href="https://store.playstation.com/concept/10016203/">Orchard Odyssey: Cherry Chase</a></li>
-            <li><a href="https://store.playstation.com/concept/10017300/">Orchard Odyssey: Pumpkin Party</a></li>
-            <li><a href="https://store.playstation.com/concept/10017623/">Orchard Odyssey: Chestnut Christmas</a></li>
-          </ul>
-        </section>
-        <section>
-          <h3>Mash Motion</h3>
-          <ul>
-            <li><a href="https://store.playstation.com/concept/10019686">Mash Motion: Swimming Surge</a></li>
-            <li><a href="https://store.playstation.com/concept/10019314/">Mash Motion: Sprint Rush</a></li>
-          </ul>
-        </section>
-        <section>
-          <h3>Duel Draw</h3>
-          <ul>
-            <li><a href="https://store.playstation.com/concept/10019102/">Duel Draw: Katana Clash</a></li>
-          </ul>
-        </section>
+  </header>
+  <audio id="rain-track" preload="auto" loop></audio>
+  <audio id="thunder" src="audio/rumble.mp3" preload="auto"></audio>
+  <main id="main">
+    <section id="rainy" aria-labelledby="name">
+      <div class="sky-frame" aria-hidden="true">
+        <div class="skyline"></div>
+        <canvas id="quay"></canvas>
       </div>
+      <div class="mast">
+        <div class="title-lockup">
+          <div class="eyebrow"><i></i><span data-text="dev">Now in development</span><i></i></div>
+          <h1 id="name" translate="no" dir="ltr">
+            <span class="sign-text">Rainy Hours</span>
+            <span class="neon" aria-hidden="true">
+              <canvas width="301" height="90"></canvas>
+              <canvas width="345" height="90"></canvas>
+            </span>
+          </h1>
+          <span class="ornament" aria-hidden="true"><i></i></span>
+        </div>
+      </div>
+      <div class="story wrap">
+        <div class="pitch">
+          <p class="intro" data-text="intro">A cozy idle game about running a 1950s jazz café.</p>
+          <div class="actions" translate="no">
+            <a class="action primary" target="_blank" rel="noopener" href="https://store.steampowered.com/app/4927010/Rainy_Hours/">
+              <svg class="steam" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.7 0 .5 4.9 0 11.1l6.5 2.7a3.5 3.5 0 0 1 2.1-.7l3-4.3A4.6 4.6 0 1 1 16.2 13l-4.3 3.1a3.5 3.5 0 0 1-6.9.9L.4 15.1A12 12 0 1 0 12 0ZM6.1 17.4a2.6 2.6 0 1 0 1.6-3.3l1.5.6a2 2 0 1 1-1.5 3.4ZM13 8.5a3.2 3.2 0 1 0 6.4 0 3.2 3.2 0 0 0-6.4 0Zm.8 0a2.4 2.4 0 1 1 4.8 0 2.4 2.4 0 0 1-4.8 0Z" fill-rule="evenodd"/></svg>
+              <span data-text="wishlist">Wishlist on Steam</span>
+            </a>
+            <a class="action outline" target="_blank" rel="noopener" href="https://chroda.itch.io/rainy-hours"><img class="itch" src="images/svg/itchio-logo-white.svg" alt="" width="24" height="22"><span data-text="demo">Play free prototype on itch.io</span></a>
+          </div>
+          <p class="plans" data-text="plans">Coming to Steam first. A PlayStation release may follow.</p>
+        </div>
+        <a class="step-inside" href="#inside"><span data-text="inside">Step inside</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h14v4a7 7 0 0 1-14 0zM17 10h2.5a3 3 0 0 1 0 6H17M3 22h15M6 6c2-2-2-3 0-5m5 5c2-2-2-3 0-5"/></svg></a>
+      </div>
+      <div class="scene-tools">
+        <div class="radio">
+          <audio id="music" preload="none" loop></audio>
+          <button type="button" class="listen" aria-label="Play café radio">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="tri" fill="currentColor" stroke="none" d="M6 3.8 20 12 6 20.2Z"/><path class="bars" d="M8 5v14m8-14v14" stroke-width="3"/></svg>
+          </button>
+          <button id="tune" aria-expanded="false" aria-controls="receiver">
+            <span class="station-label"><b data-text="radio">Café radio</b><span id="broadcast" dir="ltr">1150 AM · Jazz</span></span>
+            <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+          </button>
+          <div id="receiver" role="group" aria-labelledby="am" hidden>
+            <div class="dial-title">
+              <img src="images/rainy-hours/radio.png" alt="" width="39" height="30">
+              <strong id="am" data-text="radio">Café radio</strong>
+              <button id="shut" aria-label="Close radio controls">×</button>
+            </div>
+            <div class="scale" aria-hidden="true"><i></i></div>
+            <div class="stations">
+              <button data-station="jazz" aria-pressed="true"><strong data-text="jazz">Jazz</strong><small dir="ltr">WCOP · 1150 AM</small></button>
+              <button data-station="blues" aria-pressed="false"><strong data-text="blues">Blues</strong><small dir="ltr">WVDA · 1260 AM</small></button>
+            </div>
+            <p class="track" translate="no" dir="ltr" aria-live="polite"></p>
+            <p class="attribution" dir="ltr"><a href="https://incompetech.com/" target="_blank" rel="noopener">Kevin MacLeod</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+            <div class="volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17.5V6l12-3v11.5M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg><input id="volume" type="range" min="0" max="100" value="10" aria-label="Radio volume"><output for="volume">10%</output></div>
+            <div class="volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15a4.5 4.5 0 0 1-.2-8.6A7 7 0 0 1 18 7.7a3.7 3.7 0 0 1 .8 7.3M9 13l-1.6 4m6-4-2.9 7.5m6.8-7.5-2.5 6"/></svg><input id="rain-level" type="range" min="0" max="100" value="10" aria-label="Rain volume"><output for="rain-level">10%</output></div>
+          </div>
+          <span id="sound-error" role="status" hidden></span>
+        </div>
+        <button id="motion" class="round" aria-label="Pause scene"><svg viewBox="0 0 24 24"><path class="pause" d="M8 5v14m8-14v14" stroke-width="3"/><path class="play" d="M7 5 19 12 7 19z" fill="currentColor"/></svg></button>
+      </div>
+    </section>
+    <section id="inside" aria-labelledby="inside-title">
+      <div class="wrap invitation">
+        <h2 id="inside-title" data-text="first">Your first customer gets the only seat in the house.</h2>
+        <p data-text="story">You brew every cup yourself. Browse the classifieds, hire a barista and give the saxophonist out in the rain a stage of his own.</p>
+      </div>
+      <div class="diorama">
+        <div class="scene" aria-hidden="true">
+          <canvas id="cafe" width="320" height="112"></canvas>
+        </div>
+        <button id="cafe-radio" aria-label="Play café radio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l15-5M4 8h16a1 1 0 0 1 1 1v11H3V9a1 1 0 0 1 1-1ZM6 12h5m-5 4h5"/><circle cx="16" cy="14" r="2"/></svg><span data-text="play">Play café radio</span></button>
+      </div>
+    </section>
+    <section class="gallery wrap" aria-labelledby="photos">
+      <div class="heading"><h2 id="photos" data-text="images">Screenshots</h2><i class="rule"></i><div class="arrows">
+        <button data-dir="-1" class="round" aria-label="Previous screenshots"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button data-dir="1" class="round" aria-label="Next screenshots"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div></div>
+      <div class="rail">
+          <button type="button" class="shot" data-photo="open">
+            <span class="frame"><img src="images/rainy-hours/screens/07.png" alt="Opening day" width="2560" height="1440" loading="lazy"></span>
+            <span class="legend" data-text="open">Opening day</span>
+          </button>
+          <button type="button" class="shot" data-photo="hiring">
+            <span class="frame"><img src="images/rainy-hours/screens/06.png" alt="Hiring a barista" width="2560" height="1440" loading="lazy"></span>
+            <span class="legend" data-text="help">Help wanted</span>
+          </button>
+          <button type="button" class="shot" data-photo="tuning">
+            <span class="frame"><img src="images/rainy-hours/screens/04.png" alt="Tuning the café radio" width="2560" height="1440" loading="lazy"></span>
+            <span class="legend" data-text="choice">Jazz or blues?</span>
+          </button>
+          <button type="button" class="shot" data-photo="live">
+            <span class="frame"><img src="images/rainy-hours/screens/01.png" alt="Live jazz at a full house" width="2560" height="1440" loading="lazy"></span>
+            <span class="legend" data-text="house">A full house for live jazz</span>
+          </button>
+          <button type="button" class="shot" data-photo="street">
+            <span class="frame"><img src="images/rainy-hours/screens/02.png" alt="A saxophonist on the street" width="2560" height="1440" loading="lazy"></span>
+            <span class="legend" data-text="rain">A saxophonist in the rain</span>
+          </button>
+          <button type="button" class="shot" data-photo="training">
+            <span class="frame"><img src="images/rainy-hours/screens/03.png" alt="Training your barista" width="2560" height="1440" loading="lazy"></span>
+            <span class="legend" data-text="behind">Behind the counter</span>
+          </button>
+          <button type="button" class="shot" data-photo="upgrade">
+            <span class="frame"><img src="images/rainy-hours/screens/05.png" alt="Upgrades in the classifieds" width="2560" height="1440" loading="lazy"></span>
+            <span class="legend" data-text="stage">Room for a stage</span>
+          </button>
+      </div>
+    </section>
+    <section id="games" class="block">
+      <div class="wrap">
+        <div class="heading games-head">
+          <h2 data-text="playstation">PlayStation games</h2><i class="rule"></i>
+        </div>
+        <div class="records">
+          <div dir="ltr" class="turntable" aria-hidden="true">
+            <div class="vinyl"><span><img src="images/svg/wordmark.svg" alt="" width="9780" height="1437" loading="lazy"></span></div>
+            <img id="sleeve" src="images/games/mmss.jpg" width="512" height="512" loading="lazy" alt="">
+          </div>
+          <div class="record-list">
+            <div class="filters" translate="no" role="group" aria-label="Game series">
+              <button data-key="0" aria-pressed="true">Mash Motion</button>
+              <button data-key="1" aria-pressed="false">Rooftop Rascal</button>
+              <button data-key="2" aria-pressed="false" data-name-ja="オーチャード・オデッセイ">Orchard Odyssey</button>
+            </div>
+            <div class="shelf" translate="no">
+              <a class="game" data-cover="images/games/mmss.jpg" href="https://store.playstation.com/concept/10019686/" data-family="0" target="_blank" rel="noopener">
+                <span class="number" aria-hidden="true">01</span>
+                <small>Mash Motion</small>
+                <strong>Swimming Surge</strong>
+              </a>
+              <a class="game" data-cover="images/games/mmsr.jpg" href="https://store.playstation.com/concept/10019314/" data-family="0" target="_blank" rel="noopener">
+                <span class="number" aria-hidden="true">02</span>
+                <small>Mash Motion</small>
+                <strong>Sprint Rush</strong>
+              </a>
+              <a class="game" data-cover="images/games/rrtfc.jpg" href="https://store.playstation.com/concept/10018954/" data-family="1" target="_blank" rel="noopener">
+                <span class="number" aria-hidden="true">03</span>
+                <small>Rooftop Rascal</small>
+                <strong>The Farmer Cat</strong>
+              </a>
+              <a class="game" data-cover="images/games/rrtpc.jpg" href="https://store.playstation.com/concept/10018707/" data-family="1" target="_blank" rel="noopener">
+                <span class="number" aria-hidden="true">04</span>
+                <small>Rooftop Rascal</small>
+                <strong>The Pirate Cat</strong>
+              </a>
+              <a class="game" data-cover="images/games/rrtalc.jpg" href="https://store.playstation.com/concept/10018302/" data-family="1" target="_blank" rel="noopener">
+                <span class="number" aria-hidden="true">05</span>
+                <small>Rooftop Rascal</small>
+                <strong>The Alien Cat</strong>
+              </a>
+              <a class="game" data-cover="images/games/rrtcc.jpg" href="https://store.playstation.com/concept/10013572/" data-family="1" target="_blank" rel="noopener">
+                <span class="number" aria-hidden="true">06</span>
+                <small>Rooftop Rascal</small>
+                <strong>The Claus Cat</strong>
+              </a>
+              <a class="game" data-cover="images/games/rrtgc.jpg" href="https://store.playstation.com/concept/10013217/" data-family="1" target="_blank" rel="noopener">
+                <span class="number" aria-hidden="true">07</span>
+                <small>Rooftop Rascal</small>
+                <strong>The Glitch Cat</strong>
+              </a>
+              <a class="game" data-cover="images/games/rrtsc.jpg" href="https://store.playstation.com/concept/10012846/" data-family="1" target="_blank" rel="noopener">
+                <span class="number" aria-hidden="true">08</span>
+                <small>Rooftop Rascal</small>
+                <strong>The Spooky Cat</strong>
+              </a>
+              <a class="game" data-cover="images/games/rrtdc.jpg" href="https://store.playstation.com/concept/10012305/" data-family="1" target="_blank" rel="noopener">
+                <span class="number" aria-hidden="true">09</span>
+                <small>Rooftop Rascal</small>
+                <strong>The Drizzle Cat</strong>
+              </a>
+              <a class="game" data-cover="images/games/rrtmc.jpg" href="https://store.playstation.com/concept/10011776/" data-family="1" target="_blank" rel="noopener">
+                <span class="number" aria-hidden="true">10</span>
+                <small>Rooftop Rascal</small>
+                <strong>The Midnight Cat</strong>
+              </a>
+              <a class="game" data-cover="images/games/oocx_en.jpg" href="https://store.playstation.com/concept/10017623/" data-family="2" target="_blank" rel="noopener">
+                <span class="number" aria-hidden="true">11</span>
+                <small data-name-ja="オーチャード・オデッセイ">Orchard Odyssey</small>
+                <strong data-name-ja="チェスナット・クリスマス">Chestnut Christmas</strong>
+              </a>
+              <a class="game" data-cover="images/games/oopp_en.jpg" href="https://store.playstation.com/concept/10017300/" data-family="2" target="_blank" rel="noopener">
+                <span class="number" aria-hidden="true">12</span>
+                <small data-name-ja="オーチャード・オデッセイ">Orchard Odyssey</small>
+                <strong data-name-ja="パンプキン・パーティー">Pumpkin Party</strong>
+              </a>
+              <a class="game" data-cover="images/games/oocc_en.jpg" href="https://store.playstation.com/concept/10016203/" data-family="2" target="_blank" rel="noopener">
+                <span class="number" aria-hidden="true">13</span>
+                <small data-name-ja="オーチャード・オデッセイ">Orchard Odyssey</small>
+                <strong data-name-ja="チェリー・チェイス">Cherry Chase</strong>
+              </a>
+            </div>
+            <p class="visit" data-text="visit">Choose a game to open it on PlayStation Store.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="about" class="block">
+      <div class="wrap studio">
+        <div>
+          <h2 data-text="bioTitle">About chroda</h2>
+          <p data-text="bio">I’m Christian Marcell de Oliveira, an indie developer based in Portugal. I made Rooftop Rascal, Orchard Odyssey and Mash Motion for PlayStation. Now I’m working on Rainy Hours, my first game for Steam.</p>
+          <div class="socials" translate="no">
+            <a href="https://bsky.app/profile/chroda-eu.bsky.social"><img src="images/svg/bluesky.svg" alt="">Bluesky</a>
+            <a href="https://x.com/chroda" aria-label="X"><img src="images/svg/x.svg" alt="X"></a>
+            <a href="https://www.igdb.com/companies/chroda-dot-eu" aria-label="IGDB"><img src="images/svg/igdb.svg" alt="IGDB"></a>
+            <a href="https://linkedin.com/company/chroda-eu"><img src="images/svg/linkedin.svg" alt="">LinkedIn</a>
+          </div>
+        </div>
+        <aside id="press" aria-labelledby="press-name">
+          <h3 id="press-name" data-text="press">Press</h3>
+          <p data-text="kit">The Rainy Hours press kit is in preparation.</p>
+          <a href="https://www.igdb.com/games/rainy-hours" target="_blank" rel="noopener"><span data-text="igdb">Game details on IGDB</span></a>
+          <a href="https://chroda.itch.io/rainy-hours/devlog" target="_blank" rel="noopener"><span data-text="log">Read the devlog</span></a>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span dir="ltr" translate="no">© 2024–2026 Christian Marcell de Oliveira</span> <a href="#top" data-text="back">Back to top</a></footer>
+  <dialog id="languages" aria-labelledby="language-title">
+    <div class="language-head">
+      <h2 id="language-title" data-text="language">Language</h2>
+      <button class="close round" aria-label="Close">×</button>
     </div>
-
-    <div class="copyright">
-      <p>© 2024–2026 Christian Marcell de Oliveira. All rights reserved.</p>
-    </div>
-  </div>
-
-  <button id="language-toggle" aria-label="Switch language" data-tooltip=""></button>
-  <button id="theme-toggle" aria-label="Toggle theme" data-tooltip=""></button>
-
-  <script src="./js/script.js"></script>
-  <script src="./js/x.js"></script>
+    <div class="language-grid" translate="no"></div>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="caption">
+    <div class="gallery-top"><span id="caption" aria-live="polite"></span><button class="close round" aria-label="Close">×</button></div>
+    <img alt="" id="still">
+    <div class="gallery-bottom"><button class="round" data-dir="-1" aria-label="Previous screenshot">‹</button><span dir="ltr" id="count"></span><button class="round" data-dir="1" aria-label="Next screenshot">›</button></div>
+  </dialog>
 </body>
-
 </html>
