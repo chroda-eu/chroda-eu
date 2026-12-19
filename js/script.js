@@ -821,8 +821,8 @@ function dockLinks(edge,visible){
     }
   }
 }
-// CSS anchors the capsule and its tuner to the same right edge at all
-// times. Only the vertical position follows the scroll, down to the café.
+// CSS keeps the capsule and tuner centred on phones and right-aligned
+// on wider screens. Only the vertical position follows the scroll.
 const radioHome=$('.radio-home'),sceneTools=$('.scene-tools');
 function followRadio(edge,cafeBottom,overGame){
   const home=radioHome.getBoundingClientRect();

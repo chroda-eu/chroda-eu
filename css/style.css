@@ -484,6 +484,12 @@ nav.open{max-height:calc(100svh - var(--bar));overflow-y:auto;overscroll-behavio
   .pitch .actions{flex-direction:column}
   .pitch .action{width:min(100%,22rem);min-height:3.12rem}
 }
+/* Keep the player on the same centre line as the sound prompt on phones. */
+@media(max-width:680px),(max-width:1100px) and (max-height:460px){
+  .scene-tools{margin-inline:auto}
+  .floating .radio{inset-inline:0;margin-inline:auto}
+  #receiver,#sound-error{left:50%;right:auto;transform:translateX(-50%)}
+}
 @media(max-width:570px){
   #rainy{--pan:clamp(40rem,183vw,51rem);--line:clamp(16rem,37svh,21rem)}
   .skyline{background-position:59% top}.eyebrow{letter-spacing:.09em;gap:.78rem}
