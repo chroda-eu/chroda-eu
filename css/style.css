@@ -63,7 +63,7 @@ nav a.active:after,nav a:hover:after{transform:scaleX(1)}
 #rainy{
  --focus:#CCBB9F;
  --line:clamp(17.5rem,min(30.7vw,55svh),calc(100svh - var(--bar) - var(--copy-height,18rem) + .75rem));--pan:clamp(61rem,100vw,max(65rem,min(144rem,196svh)));
- position:relative;isolation:isolate;overflow:hidden;background:#121F28;color:#CCC0AF
+ position:relative;z-index:2;overflow:hidden;background:#121F28;color:#CCC0AF
 }
 .sky-frame{position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#121F28,#1C2E37 45%,#121F28 88%)}
 .skyline{position:absolute;left:0;right:0;top:calc(var(--line) - var(--pan)*.29);height:calc(var(--pan)*.56328);background:url(../images/rainy-hours/skyline.png) 50% 0 / var(--pan) 100% no-repeat;image-rendering:pixelated;mask-image:linear-gradient(transparent,#000 18% 59%,#0007 71%,transparent 85%)}
@@ -105,11 +105,9 @@ p{line-height:1.6;text-wrap:pretty}
 .invitation{text-align:center}
 .invitation h2{color:#CCBB9F;max-width:22em;margin:auto;font-size:clamp(1.75rem,2.95vw,3rem);line-height:1.2}
 .invitation p{max-width:38em;margin:1.15rem auto 0;font-size:clamp(1rem,1.3vw,1.18rem);text-wrap:balance}
-.diorama{position:relative;max-width:110rem;margin:.3rem auto 0;padding-bottom:1.3rem}
+.diorama{position:relative;max-width:110rem;margin:.3rem auto 0;padding-bottom:4.7rem}
 .scene{position:relative;width:100%;aspect-ratio:320/112;overflow:hidden}
 #cafe{display:block;width:100%;height:auto;image-rendering:pixelated;position:absolute;right:0;bottom:0;mask-image:linear-gradient(transparent,#000 15% 92%,transparent)}
-#cafe-radio{margin:.5rem auto 0;display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;font-weight:600;border-bottom:1px solid #533425;transition:color .25s,border-color .25s}
-#cafe-radio:hover,#cafe-radio.lit{color:#CCBB9F;border-color:var(--crimson)}
 @media(min-width:1761px){.scene{mask-image:linear-gradient(90deg,transparent,#000 4% 96%,transparent)}}
 .action{display:inline-flex;justify-content:center;min-height:3.22rem;padding:.7rem 1.32rem;gap:.64rem;border:1px solid;border-radius:.32rem;font-size:1rem;font-weight:650;line-height:1.35;transition:background-color .2s}
 .action svg{width:1.4rem;height:1.4rem}
@@ -129,6 +127,12 @@ p{line-height:1.6;text-wrap:pretty}
 #motion svg{width:1rem}
 .radio,.listen,#tune,.meter,.dial-title,.volume{display:flex;align-items:center}
 .radio{border-radius:1.85rem;padding:.28rem .8rem .28rem .3rem;position:relative;gap:.75rem}
+.radio-home{display:flex}
+.radio-home.floating{width:var(--player-w);height:var(--player-h)}
+.floating .radio{
+  position:fixed;left:var(--radio-x);top:var(--radio-y);width:max-content;z-index:3;
+  box-shadow:0 .45rem 1.5rem #0B060675;background:#120C09f7
+}
 .listen{border-radius:50%;width:2.4rem;height:2.4rem;justify-content:center;color:white;background:var(--crimson)}
 .listen:hover,.primary:hover{background:#bd1032}
 .listen svg{width:1.28rem}
@@ -239,6 +243,7 @@ body:has(dialog[open]){overflow:hidden}
 #broadcast,.number,#count,.stations small{font-family:var(--pixels);font-weight:400;font-size:1rem}
 .stations small{font-size:.92rem}
 :root:is([data-locale|="ar"],[data-locale|="th"],[data-locale|="tr"]) .stations small{font-size:.78rem}
+:root:is([data-locale|="ar"],[data-locale|="th"],[data-locale|="tr"]) #broadcast{font-size:.8rem;line-height:1.42}
 .action span{text-wrap:balance}
 #broadcast{line-height:1.02}
 .station-label b{font:400 1rem/1.26 var(--display)}
@@ -246,7 +251,7 @@ body:has(dialog[open]){overflow:hidden}
 .invitation h2{max-width:23em;text-wrap:balance}
 .invitation p{max-width:42em}
 .intro{max-width:37em}
-.plans{max-width:49em}
+.plans{width:fit-content;max-width:49em}
 .intro,.invitation h2,.gallery h2,.games-head h2,#press h3,.language-head h2{overflow-wrap:anywhere}
 :root[data-locale="ar"] :is(.eyebrow,.step-inside,.intro,h2,#press h3,.legend){letter-spacing:normal;line-height:1.6}
 :root[data-locale="th"] :is(.eyebrow,.step-inside,.intro,h2,#press h3,.legend){letter-spacing:0;line-height:1.52}
@@ -276,6 +281,34 @@ body:has(dialog[open]){overflow:hidden}
 /* A single sticky header trades navigation for store links over the café.
    Its menu and sound switch keep their positions. The scene stays clear. */
 #follow,.compact-label{display:none}
+/* The audio invitation never takes focus or covers the phone controls. */
+#sound-choice{
+  --focus:#CCBB9F;position:absolute;z-index:2;
+  inset-inline-start:max(1.5rem,calc((100% - 93rem)/2));bottom:1.25rem;
+  width:max-content;max-width:min(20rem,100% - 1.5rem);padding:.62rem .8rem .55rem;
+  color:#fff;background:#20120EFA;border:1px solid #977458;border-radius:.7rem;
+  box-shadow:0 .55rem 1.7rem #0B060673;text-align:start
+}
+#sound-hint{font-size:.96rem;line-height:1.45;text-wrap:balance;overflow-wrap:anywhere}
+#sound-choice>div{display:flex;align-items:stretch;gap:.45rem;margin-top:.42rem}
+#sound-choice button{flex:auto;min-width:0;min-height:2.55rem;padding:.38rem .55rem;border-radius:.34rem;font-size:.88rem;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+#sound-enable{display:flex;gap:.4rem;align-items:center;justify-content:center;color:white;background:var(--crimson)}
+#sound-enable svg{width:1.08rem;height:1.08rem}
+#stay-muted{color:#CCBB9F}
+#stay-muted:hover{color:white;background:#3D271D}
+#sound-enable:hover{box-shadow:inset 0 0 0 1px #fff9}
+@media(min-width:1101px) and (prefers-reduced-motion:no-preference){
+  #sound-choice{animation:invite-sound .27s ease-out}
+  @keyframes invite-sound{from{opacity:0;transform:translateY(.45rem)}}
+}
+@media(max-width:1100px){
+  #sound-choice{position:relative;inset:auto;margin:.7rem auto .3rem;box-shadow:none}
+  #sound-choice button{min-height:2.75rem}
+}
+@media(max-width:365px){
+  #sound-choice{max-width:calc(100% - 1rem);padding-inline:.6rem}
+  #sound-choice button{padding-inline:.34rem;font-size:.84rem}
+}
 /* A pair of volume dials. The knob works by dragging and its matching
    slider is reachable with Tab, a tap or a mouse, even in the compact bar. */
 .mixer{--angle:28deg;position:relative;flex:none;display:grid;place-items:center}
@@ -366,12 +399,23 @@ nav.open{max-height:calc(100svh - var(--bar));overflow-y:auto;overscroll-behavio
   .story{padding-top:2.6rem}
 }
 @media(min-width:1101px) and (max-height:760px){
+  #rainy{--line:clamp(15.5rem,min(30.7vw,55svh),calc(100svh - var(--bar) - var(--copy-height,18rem) + .75rem))}
   .story{padding-top:2.1rem}
   .pitch .actions{margin-top:1.25rem}
   .step-inside{margin-top:1.1rem}
 }
+/* Keep longer release notes above the two corner controls on laptops. */
+@media(min-width:1101px) and (max-width:1350px){
+  .step-inside{margin-top:2.4rem}
+}
+@media(min-width:1101px) and (max-width:1350px) and (max-height:670px){
+  .story{padding-top:1.55rem}
+  .pitch .actions{margin-top:1rem}
+  .plans{margin-top:.7rem}
+}
 @media(max-width:1100px){
-  #rainy{--line:22rem}
+  #rainy{--line:22rem;--prompt:0px}
+  #rainy:has(#sound-choice:not([hidden])){--prompt:calc(var(--cue-height,6rem) + 1rem)}
   .bar{gap:1.32rem}.tools{--divider-gap:1.15rem}nav{gap:1.24rem}
   .eyebrow,.step-inside{font-size:1.05rem}
   .action{font-size:.95rem;padding-inline:1.02rem}
@@ -490,7 +534,7 @@ nav.open{max-height:calc(100svh - var(--bar));overflow-y:auto;overscroll-behavio
   .language-grid button{font-size:.856rem;padding:.45rem .2rem}
   .intro{font-size:1.08rem}
   .radio,.station-label,[data-locale|="ja"] .radio{min-width:0}
-  .radio{max-width:calc(100% - 4.5rem)}
+  .radio-home,.floating .radio{max-width:calc(100% - 4.5rem)}
   .station-label b{font-size:.95rem;overflow-wrap:anywhere}
   :root[data-locale="ja"] .pitch .action{font-size:.85rem;gap:.35rem}
   #follow .action{gap:.28rem;padding:.5rem .3rem}
@@ -507,10 +551,10 @@ nav.open{max-height:calc(100svh - var(--bar));overflow-y:auto;overscroll-behavio
 /* Measure text separately from the artwork so wrapping can move the
    waterline on shorter screens without shrinking type or clipping dials. */
 @media(min-width:571px) and (max-width:1100px) and (min-height:570px){
-  #rainy{--line:clamp(16rem,22rem,calc(100svh - var(--bar) - var(--copy-height,17rem) - var(--radio-height,5.5rem)))}
+  #rainy{--line:clamp(16rem,22rem,calc(100svh - var(--bar) - var(--copy-height,17rem) - var(--prompt) - var(--radio-height,5.5rem)))}
 }
 @media(max-width:570px) and (min-height:570px){
-  #rainy{--line:clamp(12.5rem,min(37svh,21rem),calc(100svh - var(--bar) - var(--copy-height,19rem) - var(--radio-height,5rem)))}
+  #rainy{--line:clamp(12.5rem,min(37svh,21rem),calc(100svh - var(--bar) - var(--copy-height,19rem) - var(--prompt) - var(--radio-height,5rem)))}
 }
 @media(max-width:680px) and (min-height:570px) and (max-height:735px){
   .mast{padding-top:1.55rem}
@@ -538,6 +582,14 @@ nav.open{max-height:calc(100svh - var(--bar));overflow-y:auto;overscroll-behavio
   #viewer{padding:.65rem}
   .gallery-bottom{margin-top:.45rem}.gallery-top{margin-bottom:.45rem}
 }
+/* A parked radio near the header opens down, without scrolling the page. */
+#rainy .floating #receiver{max-height:var(--tuner-room)}
+#rainy .opens-below :is(#receiver,#sound-error){top:calc(100% + .8rem);bottom:auto}
+.opens-below #tune[aria-expanded=false] svg{transform:rotate(180deg)}
+.opens-below #tune[aria-expanded=true] svg{transform:none}
+@media(max-width:1100px){
+  :root #rainy .radio-home.floating :is(#receiver,#sound-error){left:calc(var(--tuner-center) - 1px)}
+}
 /* Match the scrolling controls to the two stable locations in the bar. */
 .pitch .actions.moved{visibility:hidden}
 .moving-face{display:none}
@@ -563,7 +615,7 @@ header.docking{transition:none;background:color-mix(in srgb,var(--crimson),#2012
   .docking nav:not(.open) a{padding:0}
 }
 @media(max-width:770px){
-  .docking .brand{position:absolute;inset-inline-start:var(--space);display:block;opacity:clamp(0,calc(1 - var(--arrival)*4),1);pointer-events:none}
+  .docking .brand{position:absolute;direction:inherit;inset-inline-start:var(--space);display:block;opacity:clamp(0,calc(1 - var(--arrival)*4),1);pointer-events:none}
   .following #follow{margin-inline:0 auto}
 }
 @media(max-width:400px){

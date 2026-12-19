@@ -104,9 +104,6 @@ function radioLabels(){
   label('.listen',text);
   label('#sound',text);
   $('#sound').classList.toggle('playing',wantsMusic);
-  $('#cafe-radio span').textContent=text;
-  $('#cafe-radio').setAttribute('aria-label',text);
-  $('#cafe-radio').classList.toggle('lit',wantsMusic);
   label('#shut',msg('close'));
   label('#volume',msg('volume'));
   tune.title=msg('tune');
@@ -159,8 +156,23 @@ function readLevel(control){
   }
   return value/100;
 }
-// Every new visit, including a refresh, starts with quiet scene audio.
-// Mute and manually requested background rain last for the current page.
+// Silence is a player choice. Section changes and background pauses are not.
+const mutedAudio=new Set((get('mutedAudio')||'').split(' ').filter(Boolean));
+const soundChoice=$('#sound-choice');
+let waitingForMusic=false,radioMode='scene',inCafe=false;
+let radioTimer=0,musicFade=0,musicMix=0,musicLevel=readLevel(volume);
+function soundHint(){
+  const blocked=waitingForRain||(inCafe&&waitingForMusic);
+  soundChoice.hidden=mutedAudio.size>0||!blocked||
+    radioMode==='manual'||rainMode==='manual';
+}
+function rememberAudio(channel,on){
+  if(on)mutedAudio.delete(channel);
+  else mutedAudio.add(channel);
+  save('mutedAudio',[...mutedAudio].join(' '));
+  if(!on)clearTimeout(radioTimer);
+  soundHint();
+}
 rainControl.value='10';
 let rainMode='scene';
 let inRainyHours=null,rainActive=false,waitingForRain=false;
@@ -169,7 +181,8 @@ let inRainyHours=null,rainActive=false,waitingForRain=false;
 let restoringPosition=['#games','#about','#press'].includes(location.hash);
 let rainAttempt=0,rainFade=0,envelope=0,stormGain=1,rainLevel=readLevel(rainControl);
 function wantsRain(){
-  return !document.hidden&&(rainMode==='manual'||(rainMode==='scene'&&inRainyHours));
+  return !document.hidden&&(rainMode==='manual'||
+    (rainMode==='scene'&&inRainyHours&&(!mutedAudio.size||rainActive)));
 }
 function rainLabels(){
   const enabled=wantsRain();
@@ -178,6 +191,7 @@ function rainLabels(){
   label('#rain-level',msg('rainVolume'));
   rainButton.classList.toggle('playing',playing);
   rainButton.classList.toggle('ready',Boolean(enabled&&!playing&&(waitingForRain||rainActive)));
+  soundHint();
 }
 function mixWeather(){
   const level=rainLevel*envelope;
@@ -220,6 +234,9 @@ function fadeRain(to,duration){
 }
 async function startRain(gesture=false){
   if(!wantsRain())return;
+  // A blocked start leaves the invitation pending across tab and section
+  // changes. Only the sound controls can accept it.
+  if(waitingForRain&&!gesture){rainLabels();return}
   if(rainActive){
     rainLabels();
     if(envelope<1)fadeRain(1,650);
@@ -268,6 +285,7 @@ function thunderSound(){
 }
 function chooseRain(on){
   rainMode=on?'manual':'muted';
+  rememberAudio('rain',on);
   if(!on){stopRain();return}
   if(!rainLevel){rainControl.value='10';rainLevel=readLevel(rainControl)}
   startRain(true);
@@ -278,79 +296,135 @@ rainControl.oninput=()=>{
   if(rainActive)mixWeather();
 };
 rainControl.onchange=()=>chooseRain(rainLevel>0);
-// A browser can require a real interaction for audible playback. The
-// first eligible interaction starts scene audio, never the radio. Let
-// the rain dial handle its own events so a tap cannot toggle twice.
-function activateRain(event){
-  if(!waitingForRain||!event.isTrusted||!wantsRain())return;
-  if(event.target===rainControl||rainButton.parentElement.contains(event.target))return;
-  if(event.type==='keydown'&&(event.repeat||event.ctrlKey||event.metaKey||event.altKey||
-    ['Escape','Shift','Control','Meta','Alt','F5'].includes(event.key)))return;
-  if(event.type==='pointerdown'&&(event.pointerType!=='mouse'||event.button!==0))return;
-  if(event.type==='pointerup'&&(event.pointerType==='mouse'||!event.isPrimary))return;
-  startRain(true);
+// Auto-start only while the café is the active section. A radio started
+// by the player stays on until they pause it, even outside Rainy Hours.
+function canCueRadio(){
+  return inCafe&&!document.hidden&&radioMode==='scene'&&!mutedAudio.size&&musicLevel>0;
 }
-for(const type of ['pointerdown','pointerup','keydown','click']){
-  document.addEventListener(type,activateRain,{capture:true,passive:true});
-}
-document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){
-    stopRain();
-    if(wantsMusic)setPlaying(false);
-  }else{
-    wayfinding();
-    if(!rainActive&&wantsRain())startRain();
+function fadeMusic(to,duration){
+  cancelAnimationFrame(musicFade);
+  const from=musicMix,start=performance.now();
+  function frame(now){
+    const t=Math.max(0,Math.min(1,(now-start)/duration));
+    musicMix=from+(to-from)*t*t*(3-2*t);
+    setGain(audio,musicLevel*musicMix);
+    musicFade=t<1?requestAnimationFrame(frame):0;
+    if(t===1&&to===0)setPlaying(false);
   }
-});
-let musicLevel=readLevel(volume);
-async function setPlaying(play){
+  frame(start);
+}
+async function setPlaying(play,gesture=false){
+  const automatic=radioMode==='scene';
+  if(play&&automatic&&!canCueRadio())return;
+  clearTimeout(radioTimer);
+  cancelAnimationFrame(musicFade);
   const token=++attempt;
+  waitingForMusic=false;
   problem.hidden=true;
+  if(play&&!canMix&&!gesture&&!context){
+    waitingForMusic=true;
+    soundHint();
+    return;
+  }
   wantsMusic=play;
   radioLabels();
-  if(!play){audio.pause();return}
+  soundHint();
+  if(!play){
+    audio.pause();
+    musicMix=0;
+    setGain(audio,0);
+    return;
+  }
   try{
-    if(!canMix)await mobileMixer();
-    if(token!==attempt)return;
     if(!musicLevel){volume.value='10';musicLevel=readLevel(volume)}
-    setGain(audio,musicLevel);
-    if(audio.dataset.channel!==station || audio.error){
+    const mixer=canMix?null:mobileMixer();
+    musicMix=automatic?0:1;
+    setGain(audio,musicLevel*musicMix);
+    if(audio.dataset.channel!==station||audio.error){
       audio.src='audio/'+stations[station].file+'.mp3';
       audio.dataset.channel=station;
     }
-    await audio.play();
+    const playback=audio.play();
+    if(mixer)await Promise.all([mixer,playback]);
+    else await playback;
+    if(token!==attempt)return;
+    if(automatic){
+      if(!canCueRadio()){setPlaying(false);return}
+      fadeMusic(1,1100);
+    }
   }catch(error){
     if(token!==attempt)return;
-    wantsMusic=false;
-    radioLabels();
-    problem.hidden=false;
+    setPlaying(false);
+    waitingForMusic=automatic&&error.name==='NotAllowedError';
+    problem.hidden=waitingForMusic;
+    soundHint();
   }
+}
+function radioSection(inside){
+  if(restoringPosition||inside===inCafe)return;
+  inCafe=inside;
+  clearTimeout(radioTimer);
+  soundHint();
+  if(radioMode!=='scene')return;
+  if(!inside){
+    if(wantsMusic&&musicMix>0)fadeMusic(0,850);
+    else if(wantsMusic)setPlaying(false);
+  }else if(canCueRadio()){
+    if(wantsMusic)fadeMusic(1,750);
+    // Passing through on a jump to Games should not start a track.
+    else radioTimer=setTimeout(()=>{
+      if(canCueRadio()&&!waitingForRain&&!waitingForMusic&&!wantsMusic)setPlaying(true);
+    },350);
+  }
+}
+function chooseMusic(on){
+  radioMode=on?'manual':'muted';
+  rememberAudio('radio',on);
+  setPlaying(on,true);
 }
 volume.oninput=()=>{
   musicLevel=readLevel(volume);
-  setGain(audio,musicLevel);
+  setGain(audio,musicLevel*musicMix);
 };
-volume.onchange=()=>{if(!musicLevel && wantsMusic)setPlaying(false)};
+volume.onchange=()=>{if(!musicLevel)chooseMusic(false)};
 audio.onplaying=()=>{
   if(!wantsMusic){audio.pause();return}
   problem.hidden=true;
   radio.classList.add('audible');
 };
 audio.onpause=()=>{
-  if(audio.paused && wantsMusic){wantsMusic=false;radioLabels()}
-};
-audio.onplay=()=>{
-  if(!audio.paused && !wantsMusic){wantsMusic=true;radioLabels()}
+  if(audio.paused&&wantsMusic&&!document.hidden)chooseMusic(false);
 };
 for(const event of ['pause','waiting','ended','error']){
   audio.addEventListener(event,()=>radio.classList.remove('audible'));
 }
 audio.onerror=()=>{
-  if(!audio.getAttribute('src'))return;
-  wantsMusic=false;
-  radioLabels();
+  if(!audio.getAttribute('src')||!wantsMusic)return;
+  setPlaying(false);
   problem.hidden=false;
 };
+
+// Retry blocked playback directly within the button gesture. Ordinary
+// clicks, including language changes, never answer the sound prompt.
+$('#sound-enable').onclick=()=>{
+  if(mutedAudio.size||!inRainyHours)return;
+  if(!rainActive&&rainMode==='scene')startRain(true);
+  if(canCueRadio()&&!wantsMusic)setPlaying(true,true);
+};
+$('#stay-muted').onclick=()=>{
+  chooseRain(false);
+  chooseMusic(false);
+};
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    stopRain(waitingForRain);
+    radioSection(false);
+    if(wantsMusic)setPlaying(false);
+  }else{
+    wayfinding();
+    if(!rainActive&&wantsRain())startRain();
+  }
+});
 
 // The rotary controls and the radio's full sliders edit the same values.
 for(const {button,level,knob} of channels){
@@ -430,21 +504,21 @@ for(const {button,level,knob} of channels){
 function openTuner(open){
   receiver.hidden=!open;
   tune.setAttribute('aria-expanded',String(open));
-  if(open){
+  if(open&&!radioHome.classList.contains('floating')){
     // Leave the close button visible when the player was opened mid-scroll.
     const edge=receiver.getBoundingClientRect().top;
     const top=header.getBoundingClientRect().bottom+12;
     if(edge<top)window.scrollBy({top:edge-top,behavior:'instant'});
   }
 }
-$('#sound').onclick=$('#cafe-radio').onclick=$('.listen').onclick=()=>setPlaying(!wantsMusic);
+$('#sound').onclick=$('.listen').onclick=()=>chooseMusic(!wantsMusic);
 tune.onclick=()=>openTuner(receiver.hidden);
 $('#shut').onclick=()=>{openTuner(false);tune.focus()};
 for(const key of all('.stations button')){
   key.onclick=()=>{
     if(station===key.dataset.station)return;
     station=key.dataset.station;
-    if(wantsMusic)setPlaying(true);
+    if(wantsMusic)chooseMusic(true);
     else radioLabels();
   };
 }
@@ -721,6 +795,41 @@ function dockLinks(edge,visible){
     }
   }
 }
+// Leave a space for the capsule in the hero so the scene button stays
+// still. The player follows the viewport down to the foot of the café.
+const radioHome=$('.radio-home'),sceneTools=$('.scene-tools');
+const centeredRadio=matchMedia('(max-width:1100px)');
+function followRadio(edge,cafeBottom,overGame){
+  const home=radioHome.getBoundingClientRect();
+  const top=Math.min(innerHeight-20,cafeBottom-12)-home.height;
+  const travel=overGame?Math.max(0,Math.min(scrollY*1.35,top-home.top)):0;
+  if(!travel||cafeBottom<=edge){
+    radioHome.classList.remove('floating','opens-below');
+    if(!receiver.hidden&&(!overGame||cafeBottom<=edge))openTuner(false);
+    return;
+  }
+  const row=sceneTools.getBoundingClientRect();
+  const end=centeredRadio.matches?(root.clientWidth-home.width)/2:
+    direction()>0?row.right-home.width:row.left;
+  const left=blend(home.left,end,reduce.matches||paused?0:smooth((travel-18)/104));
+  const y=home.top+travel;
+  const above=y-edge-24,below=innerHeight-y-home.height-24;
+  const reverse=above<320&&below>above;
+  const style=radioHome.style;
+  style.setProperty('--radio-x',left+'px');
+  style.setProperty('--radio-y',y+'px');
+  style.setProperty('--tuner-center',(root.clientWidth/2-left)+'px');
+  style.setProperty('--tuner-room',Math.max(0,reverse?below:above)+'px');
+  radioHome.classList.toggle('opens-below',reverse);
+  radioHome.classList.add('floating');
+}
+// The slot also follows changes to the station label, font and language.
+new ResizeObserver(([entry])=>{
+  const box=entry.target.getBoundingClientRect();
+  radioHome.style.setProperty('--player-w',box.width+'px');
+  radioHome.style.setProperty('--player-h',box.height+'px');
+  scheduleNav();
+}).observe(radio);
 function wayfinding(){
   const edge=header.getBoundingClientRect().bottom;
   const gamesTop=library.getBoundingClientRect().top;
@@ -729,8 +838,11 @@ function wayfinding(){
   dockLinks(edge,overGame);
   rainSection(overGame);
   const cursor=edge+Math.max(28,innerHeight*.23);
+  const cafeBounds=inside.getBoundingClientRect();
+  followRadio(edge,cafeBounds.bottom,overGame);
   const target=atEnd||about.getBoundingClientRect().top<=cursor?'#about':
-    gamesTop<=cursor?'#games':inside.getBoundingClientRect().top<=cursor?'#inside':'#rainy';
+    gamesTop<=cursor?'#games':cafeBounds.top<=cursor?'#inside':'#rainy';
+  radioSection(overGame&&target==='#inside'&&cafeBounds.bottom>edge&&!document.hidden);
   for(const a of all('nav a')){
     const active=a.hash===target;
     a.classList.toggle('active',active);
@@ -750,17 +862,18 @@ window.addEventListener('pageshow',()=>{
   scheduleNav();
 });
 new ResizeObserver(scheduleNav).observe(document.body);
-// Only the copy and the control strip are measured. Neither one depends
-// on the height of the skyline, so changing the waterline cannot loop.
+// None of the controls depend on the height of the skyline, so adjusting
+// the waterline for the prompt and wrapped text cannot cause a layout loop.
 const bank=$('#rainy'),story=$('.story');
 const captions=new ResizeObserver(entries=>{
   for(const entry of entries){
-    const key=entry.target===story?'--copy-height':'--radio-height';
+    const key=entry.target===story?'--copy-height':entry.target===soundChoice?'--cue-height':'--radio-height';
     bank.style.setProperty(key,Math.ceil(entry.target.getBoundingClientRect().height)+'px');
   }
 });
 captions.observe(story);
-captions.observe($('.scene-tools'));
+captions.observe(sceneTools);
+captions.observe(soundChoice);
 translate();
 wayfinding();
 let current=0;

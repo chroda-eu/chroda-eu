@@ -79,7 +79,10 @@ const copy = {
     "back": "Back to top",
     "rainOn": "Play rain",
     "rainOff": "Mute rain",
-    "rainVolume": "Rain volume"
+    "rainVolume": "Rain volume",
+    "soundHint": "Rain outside. Jazz inside.",
+    "soundEnable": "Enable sound",
+    "stayMuted": "Stay muted"
   },
   "ar": {
     "skip": "انتقل إلى المحتوى",
@@ -138,7 +141,10 @@ const copy = {
     "back": "العودة إلى الأعلى",
     "rainOn": "تشغيل صوت المطر",
     "rainOff": "كتم صوت المطر",
-    "rainVolume": "مستوى صوت المطر"
+    "rainVolume": "مستوى صوت المطر",
+    "soundHint": "مطر في الخارج. جاز في الداخل.",
+    "soundEnable": "تشغيل الصوت",
+    "stayMuted": "بدون صوت"
   },
   "zh": {
     "skip": "跳至正文",
@@ -197,7 +203,10 @@ const copy = {
     "back": "返回顶部",
     "rainOn": "播放雨声",
     "rainOff": "关闭雨声",
-    "rainVolume": "雨声音量"
+    "rainVolume": "雨声音量",
+    "soundHint": "窗外落雨，屋内爵士。",
+    "soundEnable": "开启声音",
+    "stayMuted": "保持静音"
   },
   "zh_TW": {
     "skip": "跳至主要內容",
@@ -256,7 +265,10 @@ const copy = {
     "back": "回到頂端",
     "rainOn": "播放雨聲",
     "rainOff": "關閉雨聲",
-    "rainVolume": "雨聲音量"
+    "rainVolume": "雨聲音量",
+    "soundHint": "窗外落雨，屋內爵士。",
+    "soundEnable": "開啟聲音",
+    "stayMuted": "保持靜音"
   },
   "fr": {
     "skip": "Aller au contenu",
@@ -315,7 +327,10 @@ const copy = {
     "back": "Haut de page",
     "rainOn": "Écouter la pluie",
     "rainOff": "Couper le son de la pluie",
-    "rainVolume": "Volume de la pluie"
+    "rainVolume": "Volume de la pluie",
+    "soundHint": "Dehors, la pluie. Dedans, le jazz.",
+    "soundEnable": "Activer le son",
+    "stayMuted": "Sans le son"
   },
   "de": {
     "skip": "Zum Inhalt springen",
@@ -374,7 +389,10 @@ const copy = {
     "back": "Nach oben",
     "rainOn": "Regengeräusche einschalten",
     "rainOff": "Regengeräusche ausschalten",
-    "rainVolume": "Lautstärke des Regens"
+    "rainVolume": "Lautstärke des Regens",
+    "soundHint": "Draußen Regen. Drinnen Jazz.",
+    "soundEnable": "Ton aktivieren",
+    "stayMuted": "Stumm bleiben"
   },
   "it": {
     "skip": "Vai al contenuto",
@@ -433,7 +451,10 @@ const copy = {
     "back": "Torna in alto",
     "rainOn": "Ascolta la pioggia",
     "rainOff": "Silenzia la pioggia",
-    "rainVolume": "Volume della pioggia"
+    "rainVolume": "Volume della pioggia",
+    "soundHint": "Fuori la pioggia. Dentro il jazz.",
+    "soundEnable": "Attiva l’audio",
+    "stayMuted": "Senza audio"
   },
   "ja": {
     "skip": "本文へ移動",
@@ -492,7 +513,10 @@ const copy = {
     "back": "ページ上部へ",
     "rainOn": "雨音を再生",
     "rainOff": "雨音を消す",
-    "rainVolume": "雨音の音量"
+    "rainVolume": "雨音の音量",
+    "soundHint": "窓の外は雨。店内にはジャズ。",
+    "soundEnable": "音をオン",
+    "stayMuted": "ミュートのまま"
   },
   "ko": {
     "skip": "본문으로 건너뛰기",
@@ -551,7 +575,10 @@ const copy = {
     "back": "맨 위로",
     "rainOn": "빗소리 켜기",
     "rainOff": "빗소리 끄기",
-    "rainVolume": "빗소리 음량"
+    "rainVolume": "빗소리 음량",
+    "soundHint": "창밖엔 비, 카페엔 재즈.",
+    "soundEnable": "소리 켜기",
+    "stayMuted": "음소거 유지"
   },
   "pl": {
     "skip": "Przejdź do treści",
@@ -610,7 +637,10 @@ const copy = {
     "back": "Wróć na górę",
     "rainOn": "Włącz odgłosy deszczu",
     "rainOff": "Wycisz deszcz",
-    "rainVolume": "Głośność deszczu"
+    "rainVolume": "Głośność deszczu",
+    "soundHint": "Za oknem deszcz. W środku jazz.",
+    "soundEnable": "Włącz dźwięk",
+    "stayMuted": "Bez dźwięku"
   },
   "pt_BR": {
     "skip": "Pular para o conteúdo",
@@ -669,7 +699,10 @@ const copy = {
     "back": "Voltar ao topo",
     "rainOn": "Ouvir a chuva",
     "rainOff": "Silenciar a chuva",
-    "rainVolume": "Volume da chuva"
+    "rainVolume": "Volume da chuva",
+    "soundHint": "Chuva lá fora. Jazz aqui dentro.",
+    "soundEnable": "Ativar som",
+    "stayMuted": "Sem som"
   },
   "pt": {
     "skip": "Saltar para o conteúdo",
@@ -728,7 +761,10 @@ const copy = {
     "back": "Voltar ao topo",
     "rainOn": "Ouvir a chuva",
     "rainOff": "Silenciar a chuva",
-    "rainVolume": "Volume da chuva"
+    "rainVolume": "Volume da chuva",
+    "soundHint": "Chuva lá fora. Jazz cá dentro.",
+    "soundEnable": "Ativar o som",
+    "stayMuted": "Sem som"
   },
   "ru": {
     "skip": "Перейти к содержанию",
@@ -787,7 +823,10 @@ const copy = {
     "back": "Наверх",
     "rainOn": "Включить шум дождя",
     "rainOff": "Выключить шум дождя",
-    "rainVolume": "Громкость дождя"
+    "rainVolume": "Громкость дождя",
+    "soundHint": "За окном дождь. В кафе джаз.",
+    "soundEnable": "Включить звук",
+    "stayMuted": "Без звука"
   },
   "es_419": {
     "skip": "Ir al contenido",
@@ -846,7 +885,10 @@ const copy = {
     "back": "Volver arriba",
     "rainOn": "Escuchar la lluvia",
     "rainOff": "Silenciar la lluvia",
-    "rainVolume": "Volumen de la lluvia"
+    "rainVolume": "Volumen de la lluvia",
+    "soundHint": "Lluvia afuera. Jazz adentro.",
+    "soundEnable": "Activar sonido",
+    "stayMuted": "Sin sonido"
   },
   "es": {
     "skip": "Saltar al contenido",
@@ -905,7 +947,10 @@ const copy = {
     "back": "Volver arriba",
     "rainOn": "Escuchar la lluvia",
     "rainOff": "Silenciar la lluvia",
-    "rainVolume": "Volumen de la lluvia"
+    "rainVolume": "Volumen de la lluvia",
+    "soundHint": "Fuera, lluvia. Dentro, jazz.",
+    "soundEnable": "Activar el sonido",
+    "stayMuted": "Sin sonido"
   },
   "th": {
     "skip": "ข้ามไปยังเนื้อหา",
@@ -964,7 +1009,10 @@ const copy = {
     "back": "กลับขึ้นด้านบน",
     "rainOn": "เปิดเสียงฝน",
     "rainOff": "ปิดเสียงฝน",
-    "rainVolume": "ระดับเสียงฝน"
+    "rainVolume": "ระดับเสียงฝน",
+    "soundHint": "ข้างนอกฝนตก ในคาเฟ่มีแจ๊ส",
+    "soundEnable": "เปิดเสียง",
+    "stayMuted": "ปิดเสียงไว้"
   },
   "tr": {
     "skip": "İçeriğe geç",
@@ -1023,7 +1071,10 @@ const copy = {
     "back": "Başa dön",
     "rainOn": "Yağmur sesini aç",
     "rainOff": "Yağmur sesini kapat",
-    "rainVolume": "Yağmur sesi düzeyi"
+    "rainVolume": "Yağmur sesi düzeyi",
+    "soundHint": "Dışarıda yağmur, içeride caz.",
+    "soundEnable": "Sesi aç",
+    "stayMuted": "Sessiz kal"
   },
   "uk": {
     "skip": "Перейти до вмісту",
@@ -1082,6 +1133,9 @@ const copy = {
     "back": "Нагору",
     "rainOn": "Увімкнути шум дощу",
     "rainOff": "Вимкнути шум дощу",
-    "rainVolume": "Гучність дощу"
+    "rainVolume": "Гучність дощу",
+    "soundHint": "За вікном дощ. У кав’ярні джаз.",
+    "soundEnable": "Увімкнути звук",
+    "stayMuted": "Без звуку"
   }
 };

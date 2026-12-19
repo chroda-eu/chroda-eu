@@ -109,34 +109,46 @@
         </div>
         <a class="step-inside" href="#inside"><span data-text="inside">Step inside</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h14v4a7 7 0 0 1-14 0zM17 10h2.5a3 3 0 0 1 0 6H17M3 22h15M6 6c2-2-2-3 0-5m5 5c2-2-2-3 0-5"/></svg></a>
       </div>
+      <aside id="sound-choice" aria-labelledby="sound-hint" hidden>
+        <p id="sound-hint" data-text="soundHint">Rain outside. Jazz inside.</p>
+        <div>
+          <button type="button" id="sound-enable">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+            <span data-text="soundEnable">Enable sound</span>
+          </button>
+          <button type="button" id="stay-muted" data-text="stayMuted">Stay muted</button>
+        </div>
+      </aside>
       <div class="scene-tools">
-        <div class="radio">
-          <audio id="music" preload="none" loop></audio>
-          <button type="button" class="listen" aria-label="Play café radio">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="tri" fill="currentColor" stroke="none" d="M6 3.8 20 12 6 20.2Z"/><path class="bars" d="M8 5v14m8-14v14" stroke-width="3"/></svg>
-          </button>
-          <button id="tune" aria-expanded="false" aria-controls="receiver">
-            <span class="station-label"><b data-text="radio">Café radio</b><span id="broadcast" dir="ltr">1150 AM · Jazz</span></span>
-            <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
-          </button>
-          <div id="receiver" role="group" aria-labelledby="am" hidden>
-            <div class="dial-title">
-              <img src="images/rainy-hours/radio.png" alt="" width="39" height="30">
-              <strong id="am" data-text="radio">Café radio</strong>
-              <button id="shut" aria-label="Close radio controls">×</button>
+        <div class="radio-home">
+          <div class="radio">
+            <audio id="music" preload="none" loop></audio>
+            <button type="button" class="listen" aria-label="Play café radio">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="tri" fill="currentColor" stroke="none" d="M6 3.8 20 12 6 20.2Z"/><path class="bars" d="M8 5v14m8-14v14" stroke-width="3"/></svg>
+            </button>
+            <button id="tune" aria-expanded="false" aria-controls="receiver">
+              <span class="station-label"><b data-text="radio">Café radio</b><span id="broadcast" dir="ltr">1150 AM · Jazz</span></span>
+              <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+            </button>
+            <div id="receiver" role="group" aria-labelledby="am" hidden>
+              <div class="dial-title">
+                <img src="images/rainy-hours/radio.png" alt="" width="39" height="30">
+                <strong id="am" data-text="radio">Café radio</strong>
+                <button id="shut" aria-label="Close radio controls">×</button>
+              </div>
+              <div class="scale" aria-hidden="true"><i></i></div>
+              <div class="stations">
+                <button data-station="jazz" aria-pressed="true"><strong data-text="jazz">Jazz</strong><small dir="ltr">WCOP · 1150 AM</small></button>
+                <button data-station="blues" aria-pressed="false"><strong data-text="blues">Blues</strong><small dir="ltr">WVDA · 1260 AM</small></button>
+              </div>
+              <p class="track" translate="no" dir="ltr" aria-live="polite"></p>
+              <p class="attribution" dir="ltr"><a href="https://incompetech.com/" target="_blank" rel="noopener">Kevin MacLeod</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+              <div class="volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17.5V6l12-3v11.5M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg><input id="volume" type="range" min="0" max="100" value="10" aria-label="Radio volume"><output for="volume">10%</output></div>
+              <div class="volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15a4.5 4.5 0 0 1-.2-8.6A7 7 0 0 1 18 7.7a3.7 3.7 0 0 1 .8 7.3M9 13l-1.6 4m6-4-2.9 7.5m6.8-7.5-2.5 6"/></svg><input id="rain-level" type="range" min="0" max="100" value="10" aria-label="Rain volume"><output for="rain-level">10%</output></div>
             </div>
-            <div class="scale" aria-hidden="true"><i></i></div>
-            <div class="stations">
-              <button data-station="jazz" aria-pressed="true"><strong data-text="jazz">Jazz</strong><small dir="ltr">WCOP · 1150 AM</small></button>
-              <button data-station="blues" aria-pressed="false"><strong data-text="blues">Blues</strong><small dir="ltr">WVDA · 1260 AM</small></button>
-            </div>
-            <p class="track" translate="no" dir="ltr" aria-live="polite"></p>
-            <p class="attribution" dir="ltr"><a href="https://incompetech.com/" target="_blank" rel="noopener">Kevin MacLeod</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
-            <div class="volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17.5V6l12-3v11.5M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg><input id="volume" type="range" min="0" max="100" value="10" aria-label="Radio volume"><output for="volume">10%</output></div>
-            <div class="volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15a4.5 4.5 0 0 1-.2-8.6A7 7 0 0 1 18 7.7a3.7 3.7 0 0 1 .8 7.3M9 13l-1.6 4m6-4-2.9 7.5m6.8-7.5-2.5 6"/></svg><input id="rain-level" type="range" min="0" max="100" value="10" aria-label="Rain volume"><output for="rain-level">10%</output></div>
+            <span id="sound-error" role="status" hidden></span>
           </div>
-          <span id="sound-error" role="status" hidden></span>
         </div>
         <button id="motion" class="round" aria-label="Pause scene"><svg viewBox="0 0 24 24"><path class="pause" d="M8 5v14m8-14v14" stroke-width="3"/><path class="play" d="M7 5 19 12 7 19z" fill="currentColor"/></svg></button>
       </div>
@@ -150,7 +162,6 @@
         <div class="scene" aria-hidden="true">
           <canvas id="cafe" width="320" height="112"></canvas>
         </div>
-        <button id="cafe-radio" aria-label="Play café radio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l15-5M4 8h16a1 1 0 0 1 1 1v11H3V9a1 1 0 0 1 1-1ZM6 12h5m-5 4h5"/><circle cx="16" cy="14" r="2"/></svg><span data-text="play">Play café radio</span></button>
       </div>
     </section>
     <section class="gallery wrap" aria-labelledby="photos">
