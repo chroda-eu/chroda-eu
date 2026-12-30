@@ -41,7 +41,7 @@ img{display:block;max-width:100%;height:auto}
 .skip{position:fixed;top:-10rem;left:1rem;z-index:50;padding:.5rem 1rem;background:var(--paper)}
 .skip:focus{top:1rem}
 header{position:sticky;top:0;z-index:5;background:var(--crimson);color:white;--focus:white}
-.bar,nav,.tools,.tools button,.heading,.arrows,.actions,.action,.eyebrow,.filters,.socials,.socials a,footer,.gallery-top,.gallery-bottom,.round{display:flex;align-items:center}
+.bar,nav,.tools,.tools button,.heading,.arrows,.actions,.action,.eyebrow,.filters,.socials a,footer,.gallery-top,.gallery-bottom,.round{display:flex;align-items:center}
 .bar{height:var(--bar);gap:clamp(1rem,3.2vw,3.3rem)}
 .brand{font-size:2.6rem;margin-inline-end:auto;flex-shrink:0;display:block}
 .brand img{width:4.77em;height:auto}
@@ -238,9 +238,9 @@ h2{font:400 clamp(2rem,3vw,2.95rem)/1.23 var(--display);letter-spacing:-.025em}
 #press a,.socials a:hover,footer a:hover{text-decoration:underline;text-underline-offset:.25rem}
 #press a{display:table;font-weight:600;padding-block:.38rem}
 #press a:hover{text-decoration-thickness:2px}
-.socials{gap:1.6rem;flex-wrap:wrap;margin-top:1.6rem}
-.socials a{gap:.55rem;min-height:2.6rem}
-.socials img{height:1.15rem;width:auto;filter:brightness(0) invert(1)}
+.socials{display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-between;max-width:31rem;gap:.25rem .75rem;margin-top:1.6rem}
+.socials a{justify-self:start;gap:.55rem;min-height:2.75rem;min-width:2.75rem}
+.socials img{height:1.25rem;width:auto;filter:brightness(0) invert(1)}
 footer{padding-block:1.6rem;justify-content:space-between;gap:1rem;color:var(--sub);font-size:.9rem}
 footer a{flex-shrink:0}
 dialog{background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:.6rem;max-width:94vw;padding:1.25rem}
@@ -468,7 +468,7 @@ nav.open{max-height:calc(100svh - var(--bar));overflow-y:auto;overscroll-behavio
   .scene{aspect-ratio:300/112}#cafe{width:106.6667%}
   .rail{grid-auto-columns:calc((100% - var(--gap)) / 2);--gap:1rem}
   .gallery{padding-block:2rem 2.4rem}.heading{margin-bottom:1.3rem}.studio{grid-template-columns:1fr;gap:2rem}
-  #press{padding:1.8rem 0 0;border-inline-start:none;border-top:1px solid #ffffff63}.socials{gap:1rem}
+  #press{padding:1.8rem 0 0;border-inline-start:none;border-top:1px solid #ffffff63}
   .records{grid-template-columns:minmax(0,1fr);gap:2.25rem}
   .turntable{width:min(77%,25rem);margin-top:1rem}
   .filters{justify-content:center;gap:.5rem 1.5rem}.record-list{min-height:0}
@@ -514,6 +514,7 @@ nav.open{max-height:calc(100svh - var(--bar));overflow-y:auto;overscroll-behavio
   .heading h2{flex:1}.games-head h2{text-align:center}.filters{gap:.35rem .88rem}.filters button{min-height:2.8rem;font-size:.88rem}
   .game strong{font-size:1rem}.visit{text-align:center}.record-list{width:100%}
   #about p{font-size:1rem}footer{flex-direction:column;align-items:flex-start}
+  .socials{grid-template-columns:repeat(2,1fr);max-width:22rem}
   [data-locale|="ja"] .gallery h2{font-size:1.18rem}
   #receiver .dial-title{gap:.55rem}#receiver .dial-title strong{font-size:1.16rem}
   #follow .action{min-width:6.25rem;font-size:.9rem;gap:.42rem;padding:.55rem .65rem}
