@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#121f28">
+  <meta name="description" content="The Chroda Games Discord is coming soon.">
+  <title>Discord · Chroda Games</title>
+  <link rel="icon" href="../images/favicon.ico">
+  <style>
+    @font-face{font-family:Limelight;src:url(../fonts/rainy-hours/Limelight.woff2) format("woff2");font-display:swap}
+    @font-face{font-family:Fusion;src:url(../fonts/rainy-hours/FusionLatin.woff2) format("woff2");font-display:swap}
+    *{box-sizing:border-box}
+    body{margin:0;color:#ccc0af;background:#121f28;text-align:center;font:1rem/1.5 system-ui,sans-serif}
+    main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;isolation:isolate;position:relative;overflow:hidden;padding:clamp(3rem,9vh,7rem) 1rem 44vh}
+    .city{position:absolute;z-index:-1;bottom:-6vh;left:50%;transform:translateX(-50%);width:100%;height:62vh;min-width:110vh;object-fit:cover;object-position:center 55%;image-rendering:pixelated;mask-image:linear-gradient(transparent,#000 22%)}
+    .studio{display:flex;align-items:center;gap:1em;font:1.2rem/1.2 Fusion,monospace;text-transform:uppercase;letter-spacing:.14em;color:#c3ab84}
+    .studio::before,.studio::after{content:"";width:clamp(1rem,6vw,4rem);border-top:3px double #b69466}
+    h1{font:400 clamp(3.35rem,14vw,7.8rem)/1.07 Limelight,Georgia,serif;color:#f1dfbf;margin:.17em 0 .06em}
+    @supports(text-box:trim-both cap alphabetic){h1{text-box:trim-both cap alphabetic;margin:.26em 0 .28em}}
+    .notice{font:500 clamp(1.15rem,3vw,1.55rem)/1.4 system-ui,sans-serif;text-wrap:balance}
+    .home{position:absolute;bottom:clamp(1.3rem,6vh,4rem);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.8rem;color:#ccc0af;padding:.85rem 1rem;border-radius:.2rem;text-decoration:none}
+    .home img{width:7.2rem;height:auto}
+    .home:hover,.home:focus-visible{outline:2px solid #c3ab84;outline-offset:3px}
+    .home:hover span{transform:translateX(-.2rem)}
+    @media(max-height:520px){main{padding-top:1.2rem;padding-bottom:47vh}.city{height:59vh}h1{font-size:clamp(2.5rem,12vh,4.5rem)}.home{bottom:.45rem}.notice{font-size:1.18rem}}
+  </style>
+</head>
+<body>
+  <main>
+    <img class="city" src="../images/rainy-hours/skyline.png" alt="">
+    <div class="studio" translate="no">Chroda Games</div>
+    <h1 translate="no">Discord</h1>
+    <p class="notice">Coming soon</p>
+    <a class="home" href="../"><span aria-hidden="true">←</span><img src="../images/svg/wordmark.svg" alt="chroda.eu" width="9780" height="1437"></a>
+  </main>
+  <script>
+    const notices={en:"Coming soon",ar:"قريبًا",zh:"即将开放","zh-Hant":"即將開放",fr:"Bientôt disponible",de:"Demnächst",it:"Prossimamente",ja:"近日公開",ko:"곧 만나요",pl:"Już wkrótce",pt:"Em breve",ru:"Скоро",es:"Próximamente",th:"เร็ว ๆ นี้",tr:"Yakında",uk:"Незабаром"};
+    let preferred;
+    try{preferred=localStorage.getItem("locale")}catch{}
+    for(const choice of [preferred,...(navigator.languages||[]),navigator.language]){
+      if(!choice)continue;
+      const code=choice.replaceAll("_","-").toLowerCase();
+      const lang=/^zh-(tw|hant|hk|mo)/.test(code)?"zh-Hant":code.split("-")[0];
+      if(!Object.hasOwn(notices,lang))continue;
+      document.documentElement.lang=lang;
+      const line=document.querySelector(".notice");
+      line.dir=lang==="ar"?"rtl":"ltr";
+      line.textContent=notices[lang];
+      break;
+    }
+  </script>
+</body>
+</html>
